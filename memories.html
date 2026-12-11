@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff6f9f">
+  <title>Our Memories - Kedi</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+  <audio id="birthdaySong" src="./song/bg-song.mp3" loop preload="auto" autoplay playsinline></audio>
+  <div id="confetti"></div>
+  <main class="page-main memory-page-main">
+    <div class="page-heading">
+      <h1 class="page-title">Memories... 📸</h1>
+      <p>Our little moments, beautiful story. Use the arrows or swipe to move through our memories.</p>
+      <p>✨📸 சில முக்கியமான தருணங்கள்…
+        அவற்றில் எனக்கு மிகவும் பிடித்த
+        நாம் சேர்ந்து பிடித்த அந்தச் சிறு புகைப்படங்கள்📸✨.
+
+        💞🌈 நம் காதலின் சிறு சாட்சிகள்;
+
+        🚶‍♂️🚶‍♀️💖 நம் பயணத்தின் அழகான பக்கங்கள்;</p>
+    </div>
+    <div class="gallery-slider" id="gallerySlider" aria-label="Photo gallery">
+      <button class="gallery-nav gallery-prev" type="button" onclick="changeSlide(-1)"
+        aria-label="Previous photo">❮</button>
+      <div class="gallery-stage" id="galleryStage">
+        <div class="gallery-empty">Your 10 photos will appear here.<br>Add <strong>photos/1.jpg</strong> through
+          <strong>photos/10.jpg</strong>.</div>
+      </div>
+      <button class="gallery-nav gallery-next" type="button" onclick="changeSlide(1)" aria-label="Next photo">❯</button>
+    </div>
+    <div class="gallery-footer">
+      <span class="gallery-count" id="galleryCount"></span>
+      <div class="gallery-dots" id="galleryDots"></div>
+    </div>
+    <div class="panel memory-note">
+      <p class="memory-text" id="memoryText" aria-live="polite"></p>
+    </div>
+  </main>
+  <nav class="page-nav" aria-label="Page navigation">
+    <a class="nav-button" href="./cake.html">← Previous</a>
+    <a class="nav-button" href="./final.html">Next →</a>
+  </nav>
+  <script src="./script.js"></script>
+  <script>
+    const galleryStage = document.getElementById("galleryStage");
+    const galleryCount = document.getElementById("galleryCount");
+    const galleryDots = document.getElementById("galleryDots");
+    const photos = [];
+    const memoryContents = [
+      "நம் வாழ்வில் -- உன் முதல் பிறந்தநாள் 🎂✨",
+      "நம் முதல் ரயில் பயணம் (Long Travel) 🚆✨",
+      "யாருக்கும் தெரியாமல் உன்னை  சந்தித்த 👀 தருணம் – அதிகாலை 5 மணி 🌅✨",
+      "முதல் முறை நீ என்னை வண்டியில் கூட்டிச் சென்ற தருணம் 🏍️✨",
+      "எனக்காக நீ செய்த முதல் சமையல் – Veg Nuggets 🍽️✨",
+      "பெண் அழைப்பு – அன்று நம் Favorite புகைப்படம் 📸✨",
+      "திருமண நாள் 💍✨",
+      "திருமணத்திற்கு பிறகு உன் முதல் பிறந்தநாள் 🎂✨",
+      "முதல் திருமண நாள் 💍✨",
+      "இது என்ன என்று… நீயே சொல்லு 🤍✨🤣🤣🤣🤣"
+    ];
+    let currentSlide = 0;
+    let touchStartX = 0;
+    const extensions = ["jpg", "jpeg", "png", "webp"];
+
+    async function findPhoto(number) {
+      for (const extension of extensions) {
+        const path = `./photos/${number}.${extension}`;
+        const exists = await new Promise(resolve => {
+          const image = new Image();
+          image.onload = () => resolve(true);
+          image.onerror = () => resolve(false);
+          image.src = path;
+        });
+        if (exists) return path;
+      }
+      return null;
+    }
+    async function buildGallery() {
+      for (let number = 1; number <= 10; number++) {
+        const path = await findPhoto(number);
+        if (path) photos.push({ path, number });
+      }
+      if (!photos.length) return;
+      galleryStage.innerHTML = "";
+      photos.forEach((photo, index) => {
+        const image = document.createElement("img");
+        image.src = photo.path;
+        image.alt = `Birthday memory ${photo.number}`;
+        image.loading = index === 0 ? "eager" : "lazy";
+        if (index === 0) image.classList.add("active");
+        galleryStage.appendChild(image);
+      });
+      photos.forEach((photo, index) => {
+        const dot = document.createElement("button");
+        dot.className = "gallery-dot" + (index === 0 ? " active" : "");
+        dot.type = "button";
+        dot.setAttribute("aria-label", `Show photo ${photo.number}`);
+        dot.addEventListener("click", () => showSlide(index));
+        galleryDots.appendChild(dot);
+      });
+      updateGallery();
+    }
+    function showSlide(index) {
+      if (!photos.length) return;
+      const images = galleryStage.querySelectorAll("img");
+      currentSlide = (index + photos.length) % photos.length;
+      images.forEach((image, i) => { image.className = i === currentSlide ? "active" : "" });
+      updateGallery();
+    }
+    function changeSlide(direction) { showSlide(currentSlide + direction) }
+    function updateGallery() {
+      galleryCount.textContent = `${currentSlide + 1} / ${photos.length}`;
+      galleryDots.querySelectorAll(".gallery-dot").forEach((dot, index) => dot.classList.toggle("active", index === currentSlide));
+      const memoryText = document.getElementById("memoryText");
+      if (memoryText && photos[currentSlide]) {
+        const photoNumber = photos[currentSlide].number;
+        memoryText.textContent = memoryContents[photoNumber - 1] || "";
+        memoryText.classList.remove("memory-text-changing");
+        void memoryText.offsetWidth;
+        memoryText.classList.add("memory-text-changing");
+      }
+    }
+    const slider = document.getElementById("gallerySlider");
+    slider.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0].screenX }, { passive: true });
+    slider.addEventListener("touchend", event => {
+      const distance = event.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(distance) > 45) changeSlide(distance < 0 ? 1 : -1);
+    }, { passive: true });
+    document.addEventListener("keydown", event => { if (event.key === "ArrowLeft") changeSlide(-1); if (event.key === "ArrowRight") changeSlide(1) });
+    buildGallery();
+  </script>
+</body>
+
+</html>

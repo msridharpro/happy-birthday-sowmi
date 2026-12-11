@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff6f9f">
+  <title>Make a Wish - Kedi</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <audio id="birthdaySong" src="./song/bg-song.mp3" loop preload="auto" autoplay playsinline></audio>
+  <div id="confetti"></div>
+  <main class="page-main">
+    <div class="page-heading">
+      <h1 class="page-title">💞 Happy Birthday, My Love! 🌹</h1>
+      <p>கேக்கைத் தொட்டு மெழுகுவர்த்தியை அணைக்கவும்.</p>
+    </div>
+    <div class="panel cake-wrap">
+      <div class="cake" id="cake" role="button" tabindex="0" aria-label="Tap cake to blow out candle">
+        <div class="flame"></div><div class="candle"></div><div class="icing"></div>
+        <div class="layer top"></div><div class="layer mid"></div><div class="layer low"></div><div class="plate"></div>
+      </div>
+      <button class="primary" type="button" onclick="blowCandles()">Blow the candles ✨</button>
+      <div class="reveal" id="cakeMessage">May every little wish find its way to you. 💫</div>
+    </div>
+  </main>
+  <nav class="page-nav" aria-label="Page navigation">
+    <a class="nav-button" href="./balloons.html">← Previous</a>
+    <a class="nav-button" href="./memories.html">Next →</a>
+  </nav>
+  <script src="./script.js"></script>
+  <script>
+    function blowCandles(){
+      document.getElementById("cake").classList.add("blown");
+      document.getElementById("cakeMessage").textContent="💞 இனிய பிறந்தநாள் வாழ்த்துகள், என்னவளே! 🌹";
+      celebrate(90);
+    }
+    const cake=document.getElementById("cake");
+    cake.addEventListener("click",blowCandles);
+    cake.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();blowCandles()}});
+  </script>
+</body>
+</html>

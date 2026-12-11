@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff6f9f">
+  <title>Pop the Balloons - Kedi</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <audio id="birthdaySong" src="./song/bg-song.mp3" loop preload="auto" autoplay playsinline></audio>
+  <div id="confetti"></div>
+  <main class="page-main">
+    <div class="page-heading">
+      <h1 class="page-title">Pop the balloons! 🎈</h1>
+      <p>ஒவ்வொன்றாக பலூனை கிளிக் செய்யவும். (Tap each balloon to reveal a message.)</p>
+    </div>
+    <div id="balloonArea"></div>
+    <div class="reveal hidden" id="balloonMessage" aria-live="polite"></div>
+  </main>
+  <nav class="page-nav" aria-label="Page navigation">
+    <a class="nav-button" href="./index.html">← Previous</a>
+    <a class="nav-button" href="./cake.html">Next →</a>
+  </nav>
+  <script src="./script.js"></script>
+  <script>
+    const revealWords=["You","are","God's","Gift","In","My Life"];
+    let poppedCount=0;
+    const colors=["#ff7aa8","#9b8cff","#ffc857","#72c9c0","#ff9671","#8bb8ff"];
+    const area=document.getElementById("balloonArea");
+    revealWords.forEach((word,i)=>{
+      const balloon=document.createElement("button");
+      balloon.className="balloon";
+      balloon.style.setProperty("--b",colors[i]);
+      balloon.innerHTML='<span class="shape"></span><span class="balloon-word">'+word+'</span><span class="string"></span><span class="balloon-label">Pop me!</span>';
+      balloon.setAttribute("aria-label","Pop balloon "+(i+1));
+      balloon.addEventListener("click",()=>{
+        if(balloon.classList.contains("popped"))return;
+        balloon.classList.add("popped");
+        balloon.querySelector(".balloon-label").textContent="✨";
+        balloon.setAttribute("aria-label",word+" revealed");
+        poppedCount++;
+        if(poppedCount===revealWords.length){
+          const finalMessage=document.getElementById("balloonMessage");
+          finalMessage.textContent="கடவுள் கொடுத்த பரிசு நீ.";
+          finalMessage.classList.remove("hidden");
+        }
+        celebrate(18);
+      });
+      area.appendChild(balloon);
+    });
+  </script>
+</body>
+</html>
