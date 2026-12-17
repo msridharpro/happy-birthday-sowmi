@@ -107,7 +107,11 @@ async function startMusic(){
   try{
     await song.play();
     musicStarted=true;
-  }catch(error){}
+  }catch(error){
+    if(error.name!=="NotAllowedError"&&error.name!=="AbortError"){
+      console.error("Could not start the birthday music:",error);
+    }
+  }
 }
 
 if(song){
@@ -174,7 +178,7 @@ function launchFirework(x,y){
 }
 
 function startWelcomeCelebration(){
-  if(!document.querySelector(".hero")||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(!document.querySelector(".letter-card")||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const box=document.getElementById("confetti");
   if(!box)return;
 
@@ -197,7 +201,7 @@ function startWelcomeCelebration(){
 }
 
 window.addEventListener("load",()=>{
-  if(document.querySelector(".hero")){
+  if(document.querySelector(".letter-card")){
     startWelcomeCelebration();
   }else{
     startPageConfettiRain();

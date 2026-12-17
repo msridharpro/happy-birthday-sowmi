@@ -20,6 +20,15 @@ button,a{font:inherit}
 #backgroundSlideshow img.active{opacity:.7}
 .hero{z-index:1;min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:30px 18px}
 .hero-card{position:relative;z-index:2;max-width:760px;background:#ffffff48;backdrop-filter:none;padding:clamp(25px,6vw,58px);border:1px solid #fff;border-radius:30px;box-shadow:0 18px 60px #a84d7020}
+.letter-card{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,680px);aspect-ratio:1.45;min-height:320px}
+.letter-envelope{opacity:50%;position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 18px 22px #74425830);pointer-events:none}
+.letter-content{position:relative;z-index:1;width:min(78%,520px);padding:clamp(12px,2.4vw,24px);text-align:center}
+.letter-label{margin:0 0 18px;color:#8b5a68;font-size:.95rem;letter-spacing:.08em;text-transform:uppercase}
+.letter-card h1{font-size:clamp(1.8rem,5vw,3.2rem)}
+.letter-copy{font-size:1.15rem;line-height:1.8}
+.letter-signoff{font-size:1.05rem;line-height:1.7}
+.letter-content .primary{margin-top:8px}
+.wish-page .hero-card{background:#ffffffb8}
 h1{font-size:clamp(2.5rem,8vw,5.7rem);line-height:1.02;margin:12px 0;color:#922d57}
 .hero-card h1,.page-heading h1{-webkit-text-stroke:.5px #ffffffcc;text-shadow:0 1px 2px #fff,0 0 12px #ffffffd9}
 .hero-copy,.hero-card h4,.page-heading p{text-shadow:0 1px 3px #fff,0 0 10px #ffffffeb}
@@ -80,6 +89,9 @@ h1{font-size:clamp(2.5rem,8vw,5.7rem);line-height:1.02;margin:12px 0;color:#922d
 .gallery-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.94) translateX(35px);transition:opacity .5s ease,transform .5s ease}
 .gallery-stage img.active{opacity:1;transform:scale(1) translateX(0);z-index:2}
 .gallery-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:28px;color:#874563;font-weight:700;line-height:1.8}
+.gallery-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#874563;font-weight:700}
+.loading-spinner{width:38px;height:38px;border:4px solid #e7b4c8;border-top-color:#bc5bd2;border-radius:50%;animation:gallerySpin .8s linear infinite}
+@keyframes gallerySpin{to{transform:rotate(360deg)}}
 .gallery-nav{position:absolute;top:50%;z-index:5;width:46px;height:46px;border:0;border-radius:50%;background:#fffffff2;color:#9d315f;font-size:1.45rem;font-weight:900;transform:translateY(-50%);box-shadow:0 8px 22px #5d314526;cursor:pointer}
 .gallery-nav:hover{transform:translateY(-50%) scale(1.07)}
 .gallery-prev{left:14px}.gallery-next{right:14px}
@@ -104,6 +116,6 @@ h1{font-size:clamp(2.5rem,8vw,5.7rem);line-height:1.02;margin:12px 0;color:#922d
 .celebration-glow{position:fixed;inset:0;pointer-events:none;z-index:19;background:radial-gradient(circle at 50% 45%,#fff8 0 2%,transparent 20%);animation:celebrationGlow 2s ease-out forwards}
 @keyframes celebrationGlow{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 .hidden{display:none!important}
-@media(prefers-reduced-motion:reduce){#backgroundSlideshow img{transition:none}}
+@media(prefers-reduced-motion:reduce){#backgroundSlideshow img{transition:none}.loading-spinner{animation:none}}
 @media(max-height:700px){.memory-page-main{padding-top:8px}.memory-page-main .page-heading p{font-size:21px}.memory-page-main .gallery-stage{height:42vh;min-height:250px}.memory-page-main .gallery-footer{padding-top:8px;padding-bottom:8px}}
-@media(max-width:520px){.page-main{padding:55px 16px 125px}.memory-page-main{padding:12px 12px 105px;overflow-y:auto}.memory-page-main .gallery-stage{height:62vh;min-height:300px;max-height:440px}.cake{transform:scale(.9)}.gallery-nav{width:42px;height:42px}.gallery-footer{padding-inline:18px}}
+@media(max-width:520px){.page-main{padding:55px 16px 125px}.memory-page-main{padding:12px 12px 105px;overflow-y:auto}.memory-page-main .gallery-stage{height:62vh;min-height:300px;max-height:440px}.cake{transform:scale(.9)}.gallery-nav{width:42px;height:42px}.gallery-footer{padding-inline:18px}.letter-card{min-height:0}.letter-content{width:84%;padding:8px}.letter-label,.letter-copy,.letter-signoff{margin:6px 0}.letter-label{font-size:.72rem}.letter-card h1{font-size:1.6rem;margin:6px 0}.letter-copy{font-size:.88rem;line-height:1.35}.letter-signoff{font-size:.82rem;line-height:1.3}.letter-content .primary{padding:10px 15px}}

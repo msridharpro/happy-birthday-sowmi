@@ -28,8 +28,10 @@
       <button class="gallery-nav gallery-prev" type="button" onclick="changeSlide(-1)"
         aria-label="Previous photo">❮</button>
       <div class="gallery-stage" id="galleryStage">
-        <div class="gallery-empty">Your 10 photos will appear here.<br>Add <strong>photos/1.jpg</strong> through
-          <strong>photos/10.jpg</strong>.</div>
+        <div class="gallery-loading" role="status" aria-live="polite">
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span>Loading your memories...</span>
+        </div>
       </div>
       <button class="gallery-nav gallery-next" type="button" onclick="changeSlide(1)" aria-label="Next photo">❯</button>
     </div>
@@ -42,7 +44,7 @@
     </div>
   </main>
   <nav class="page-nav" aria-label="Page navigation">
-    <a class="nav-button" href="./cake.html">← Previous</a>
+    <a class="nav-button" href="./balloons.html">← Previous</a>
     <a class="nav-button" href="./final.html">Next →</a>
   </nav>
   <script src="./script.js"></script>
@@ -61,7 +63,8 @@
       "திருமண நாள் 💍✨",
       "திருமணத்திற்கு பிறகு உன் முதல் பிறந்தநாள் 🎂✨",
       "முதல் திருமண நாள் 💍✨",
-      "இது என்ன என்று… நீயே சொல்லு 🤍✨🤣🤣🤣🤣"
+      "இது என்ன என்று… நீயே சொல்லு 🤍✨🤣🤣🤣🤣",
+      "காதல் என்று பேர் சூட்டியே 💖 காலம் தந்த சொந்தம் இது ⏳🤝 நாம் வாழ்ந்த வாழ்வுக்கு சான்றாவது 📜இன்னொரு உயிர்தானடி ❤️👶"
     ];
     let currentSlide = 0;
     let touchStartX = 0;
@@ -81,11 +84,14 @@
       return null;
     }
     async function buildGallery() {
-      for (let number = 1; number <= 10; number++) {
+      for (let number = 1; number <= 11; number++) {
         const path = await findPhoto(number);
         if (path) photos.push({ path, number });
       }
-      if (!photos.length) return;
+      if (!photos.length) {
+        galleryStage.innerHTML = '<div class="gallery-empty" role="status">No memory photos were found. Add photos named 1 through 11 to the photos folder.</div>';
+        return;
+      }
       galleryStage.innerHTML = "";
       photos.forEach((photo, index) => {
         const image = document.createElement("img");
