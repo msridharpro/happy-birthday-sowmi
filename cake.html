@@ -7,13 +7,12 @@
   <title>Make a Wish - Kedi</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body class="cake-page">
   <audio id="birthdaySong" src="./song/bg-song.mp3" loop preload="auto" autoplay playsinline></audio>
   <div id="confetti"></div>
   <main class="page-main">
     <div class="page-heading">
-      <h1 class="page-title">💞 Happy Birthday, My Love! 🌹</h1>
-      <p>கேக்கைத் தொட்டு மெழுகுவர்த்தியை அணைக்கவும்.</p>
+      <h1 class="page-title cake-title">💞 Happy Birthday, My Love! 🌹</h1>
     </div>
     <div class="panel cake-wrap">
       <div class="cake" id="cake" role="button" tabindex="0" aria-label="Tap cake to blow out candle">
@@ -32,7 +31,7 @@
   <script>
     function blowCandles(){
       document.getElementById("cake").classList.add("blown");
-      document.getElementById("cakeMessage").textContent="💞 இனிய பிறந்தநாள் வாழ்த்துகள், என்னவளே! 🌹";
+      document.getElementById("cakeMessage").textContent="💞 Happy birthday, my moonlight—you make my life shine! 🌹";
       celebrate(90);
     }
     const cake=document.getElementById("cake");
